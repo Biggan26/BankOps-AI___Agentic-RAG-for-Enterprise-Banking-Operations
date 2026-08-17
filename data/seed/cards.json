@@ -1,0 +1,38 @@
+[
+    {
+        "id": "CARD101",
+        "account_id": "A101",
+        "card_type": "DEBIT",
+        "card_holder_name": "Alice Smith",
+        "status": "ACTIVE",
+        "block_reason": null,
+        "expiry_date": "12/28"
+    },
+    {
+        "id": "CARD102",
+        "account_id": "A102",
+        "card_type": "DEBIT",
+        "card_holder_name": "Bob Jones",
+        "status": "ACTIVE",
+        "block_reason": null,
+        "expiry_date": "08/27"
+    },
+    {
+        "id": "CARD103",
+        "account_id": "A103",
+        "card_type": "CREDIT",
+        "card_holder_name": "Charlie Brown",
+        "status": "BLOCKED",
+        "block_reason": "Reported Lost",
+        "expiry_date": "11/26"
+    },
+    {
+        "id": "CARD105",
+        "account_id": "A105",
+        "card_type": "DEBIT",
+        "card_holder_name": "Ethan Hunt",
+        "status": "ACTIVE",
+        "block_reason": null,
+        "expiry_date": "04/29"
+    }
+]

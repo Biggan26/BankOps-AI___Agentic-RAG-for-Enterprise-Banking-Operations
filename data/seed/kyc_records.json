@@ -1,0 +1,47 @@
+[
+    {
+        "customer_id": "C101",
+        "document_type": "PASSPORT",
+        "document_number": "P7766554",
+        "status": "VERIFIED",
+        "last_verified_at": "2025-06-01",
+        "expiry_date": "2030-06-01",
+        "missing_documents": null
+    },
+    {
+        "customer_id": "C102",
+        "document_type": "PAN",
+        "document_number": "PAN09090",
+        "status": "EXPIRED",
+        "last_verified_at": "2020-01-01",
+        "expiry_date": "2025-01-01",
+        "missing_documents": "Address Proof"
+    },
+    {
+        "customer_id": "C103",
+        "document_type": "AADHAAR",
+        "document_number": "123456789012",
+        "status": "PENDING",
+        "last_verified_at": null,
+        "expiry_date": null,
+        "missing_documents": "Proof of Address"
+    },
+    {
+        "customer_id": "C104",
+        "document_type": "PAN",
+        "document_number": "PAN11111",
+        "status": "REJECTED",
+        "last_verified_at": null,
+        "expiry_date": null,
+        "missing_documents": "Signature mismatch"
+    },
+    {
+        "customer_id": "C105",
+        "document_type": "PASSPORT",
+        "document_number": "P0070070",
+        "status": "VERIFIED",
+        "last_verified_at": "2026-01-15",
+        "expiry_date": "2036-01-15",
+        "missing_documents": null
+    }
+]

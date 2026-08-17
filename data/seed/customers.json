@@ -1,0 +1,42 @@
+[
+    {
+        "id": "C101",
+        "name": "Alice Smith",
+        "email": "alice.smith@example.com",
+        "phone": "+1-555-0101",
+        "role": "retail",
+        "kyc_status": "APPROVED"
+    },
+    {
+        "id": "C102",
+        "name": "Bob Jones",
+        "email": "bob.jones@example.com",
+        "phone": "+1-555-0102",
+        "role": "retail",
+        "kyc_status": "EXPIRED"
+    },
+    {
+        "id": "C103",
+        "name": "Charlie Brown",
+        "email": "charlie.brown@example.com",
+        "phone": "+1-555-0103",
+        "role": "retail",
+        "kyc_status": "PENDING"
+    },
+    {
+        "id": "C104",
+        "name": "Diana Prince",
+        "email": "diana.prince@example.com",
+        "phone": "+1-555-0104",
+        "role": "premium",
+        "kyc_status": "REJECTED"
+    },
+    {
+        "id": "C105",
+        "name": "Ethan Hunt",
+        "email": "ethan.hunt@example.com",
+        "phone": "+1-555-0105",
+        "role": "vip",
+        "kyc_status": "APPROVED"
+    }
+]

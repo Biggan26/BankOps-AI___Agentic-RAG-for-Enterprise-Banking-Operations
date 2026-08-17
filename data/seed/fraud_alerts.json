@@ -1,0 +1,10 @@
+[
+    {
+        "id": "FRD-55555",
+        "transaction_id": "TXN205",
+        "customer_id": "C105",
+        "severity": "HIGH",
+        "status": "OPEN",
+        "description": "Suspicious transaction detected from unrecognized device in alternate location"
+    }
+]

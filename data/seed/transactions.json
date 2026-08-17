@@ -1,0 +1,42 @@
+[
+    {
+        "id": "TXN201",
+        "account_id": "A101",
+        "amount": 1500.0,
+        "transaction_type": "DEBIT",
+        "payment_method": "UPI",
+        "status": "SUCCESS",
+        "reversal_status": "NONE",
+        "description": "Supermarket payment"
+    },
+    {
+        "id": "TXN202",
+        "account_id": "A102",
+        "amount": 5000.0,
+        "transaction_type": "DEBIT",
+        "payment_method": "UPI",
+        "status": "FAILED",
+        "reversal_status": "PENDING",
+        "description": "Failed Peer Transfer"
+    },
+    {
+        "id": "TXN203",
+        "account_id": "A103",
+        "amount": 12000.0,
+        "transaction_type": "CREDIT",
+        "payment_method": "IMPS",
+        "status": "SUCCESS",
+        "reversal_status": "NONE",
+        "description": "Salary Credit"
+    },
+    {
+        "id": "TXN205",
+        "account_id": "A105",
+        "amount": 150000.0,
+        "transaction_type": "DEBIT",
+        "payment_method": "UPI",
+        "status": "SUCCESS",
+        "reversal_status": "NONE",
+        "description": "High Value Transfer"
+    }
+]

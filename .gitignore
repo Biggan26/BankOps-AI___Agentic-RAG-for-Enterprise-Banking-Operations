@@ -1,0 +1,40 @@
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Environment files
+.env
+.env.local
+.env.*.local
+
+# Databases & local storage
+*.db
+*.db-journal
+*.sqlite
+qdrant_storage/
+
+# Virtual environment
+env/
+venv/
+.venv/
+ENV/
+
+# OS and IDE files
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
+
+# Logs
+logs/
+*.log
+
+# Build files
+build/
+dist/
+*.egg-info/

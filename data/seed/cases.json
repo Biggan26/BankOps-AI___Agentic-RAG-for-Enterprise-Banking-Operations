@@ -1,0 +1,24 @@
+[
+    {
+        "id": "CASE-88888",
+        "customer_id": "C101",
+        "title": "Address Update Request",
+        "description": "Customer uploaded new utility bill for address update",
+        "category": "GENERAL",
+        "status": "OPEN",
+        "priority": "LOW",
+        "assigned_role": "customer_support",
+        "days_ago": 1
+    },
+    {
+        "id": "CASE-99999",
+        "customer_id": "C103",
+        "title": "Loan Inquiry Delay",
+        "description": "Complaint regarding delayed loan feedback. Operations review required.",
+        "category": "GENERAL",
+        "status": "OPEN",
+        "priority": "HIGH",
+        "assigned_role": "customer_support",
+        "days_ago": 3
+    }
+]

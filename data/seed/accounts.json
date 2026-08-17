@@ -1,0 +1,37 @@
+[
+    {
+        "id": "A101",
+        "customer_id": "C101",
+        "account_type": "SAVINGS",
+        "balance": 12500.5,
+        "status": "ACTIVE"
+    },
+    {
+        "id": "A102",
+        "customer_id": "C102",
+        "account_type": "SAVINGS",
+        "balance": 450.0,
+        "status": "ACTIVE"
+    },
+    {
+        "id": "A103",
+        "customer_id": "C103",
+        "account_type": "SAVINGS",
+        "balance": 7800.25,
+        "status": "ACTIVE"
+    },
+    {
+        "id": "A104",
+        "customer_id": "C104",
+        "account_type": "CURRENT",
+        "balance": 54200.0,
+        "status": "FROZEN"
+    },
+    {
+        "id": "A105",
+        "customer_id": "C105",
+        "account_type": "SAVINGS",
+        "balance": 999000.0,
+        "status": "ACTIVE"
+    }
+]
