@@ -1,5 +1,11 @@
+import os
 import logging
 from typing import List, Dict, Any
+
+# Force HuggingFace offline mode to avoid remote API query hangs on startup
+os.environ["HF_HUB_OFFLINE"] = "1"
+os.environ["TRANSFORMERS_OFFLINE"] = "1"
+
 from src.reranking.base import BaseReranker
 from config.settings import settings
 

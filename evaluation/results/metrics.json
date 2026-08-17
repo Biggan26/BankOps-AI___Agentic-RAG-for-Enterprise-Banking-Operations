@@ -1,0 +1,200 @@
+{
+    "total_cases_run": 5,
+    "average_metrics": {
+        "retrieval_recall_at_1": 0.8,
+        "retrieval_recall_at_3": 0.8,
+        "retrieval_mrr": 0.8,
+        "rag_citation_accuracy": 0.8,
+        "rag_groundedness": 1.0,
+        "agent_intent_accuracy": 0.8,
+        "agent_parameter_accuracy": 0.6,
+        "agent_step_efficiency": 1.0,
+        "latency": 1.3515
+    },
+    "runs": [
+        {
+            "id": "TC01",
+            "query": "Customer KYC has expired. What should we do to update it?",
+            "expected": {
+                "intent": "KYC_CHECK",
+                "document": "kyc/kyc_policy.md",
+                "parameters": {
+                    "customer_id": "C102"
+                }
+            },
+            "actual": {
+                "intent": "KYC_CHECK",
+                "parameters": {},
+                "answer": "Based on the KYC Policy, the customer's KYC has expired. Their profile status is currently EXPIRED, which restricts high-value transactions (> $50,000). To resolve this, the customer must submit Proof of Identity (POI) (such as Passport/PAN) and Proof of Address (POA) (such as a utility bill less than 3 months old). Once documents are submitted, we must update the KYC status to PENDING and create a Case under the KYC category with MEDIUM priority assigned to the operations_manager for final approval. \n\nSource Citation: [kyc/kyc_policy.md] Section: Re-KYC Operational SOP",
+                "citations": [
+                    {
+                        "source": "kyc\\kyc_policy.md",
+                        "title": "BankOps KYC Policy and SOP",
+                        "snippet": "When a customer queries their expired KYC status:\n1. **Identify Missing Documents**: Query the KYCRecord database table to check which documents are f..."
+                    }
+                ],
+                "steps_count": 9,
+                "tool_results_summary": [
+                    "error"
+                ]
+            },
+            "metrics": {
+                "recall_at_1": 1.0,
+                "recall_at_3": 1.0,
+                "mrr": 1.0,
+                "citation_accuracy": 1.0,
+                "groundedness": 1.0,
+                "intent_accuracy": 1.0,
+                "parameter_accuracy": 0.0,
+                "step_efficiency": 1.0,
+                "latency_sec": 6.7148823738098145
+            }
+        },
+        {
+            "id": "TC02",
+            "query": "Customer Bob says a UPI payment failed but the account was debited. Reversal is pending.",
+            "expected": {
+                "intent": "FAILED_TRANSACTION",
+                "document": "payments/transaction_reversal_sop.md",
+                "parameters": {
+                    "customer_id": "C102"
+                }
+            },
+            "actual": {
+                "intent": "FAILED_TRANSACTION",
+                "parameters": {},
+                "answer": "Based on the Transaction Reversal SOP, when a UPI transaction fails but the account is debited, the refund turnaround time (TAT) is 48 business hours. If the transaction occurred within 48 hours, the customer should be advised that the auto-reversal is pending. If it has exceeded 48 hours, this represents an SLA breach. In this case, we must create a high-priority support Case (priority=HIGH) assigned to the payments_operator role to resolve the failed payment manually. \n\nSource Citation: [payments/transaction_reversal_sop.md] Section: Resolving Debited-Failed Transaction Complaints",
+                "citations": [
+                    {
+                        "source": "payments\\transaction_reversal_sop.md",
+                        "title": "BankOps SOP for Failed Transactions and Reversals",
+                        "snippet": "## 2. Reversal and Refund Turnaround Times (TAT)\nThe default automated resolution times for debited-but-failed payments are:\n- **UPI (Unified Payments..."
+                    }
+                ],
+                "steps_count": 9,
+                "tool_results_summary": [
+                    "error"
+                ]
+            },
+            "metrics": {
+                "recall_at_1": 1.0,
+                "recall_at_3": 1.0,
+                "mrr": 1.0,
+                "citation_accuracy": 1.0,
+                "groundedness": 1.0,
+                "intent_accuracy": 1.0,
+                "parameter_accuracy": 0.0,
+                "step_efficiency": 1.0,
+                "latency_sec": 0.009154081344604492
+            }
+        },
+        {
+            "id": "TC03",
+            "query": "Customer lost their card and wants it blocked. Please assist immediately.",
+            "expected": {
+                "intent": "CARD_BLOCK",
+                "document": "cards/card_block_sop.md",
+                "parameters": {}
+            },
+            "actual": {
+                "intent": "CARD_BLOCK",
+                "parameters": {},
+                "answer": "According to the Lost/Blocked Card SOP, requests to block lost or stolen cards must be handled immediately. Only authorized roles (customer_support, branch_operator, operations_manager) can perform blocks. We must lookup the card number, call the block_card tool with the reason (e.g. 'Reported Lost'), log this in the AuditLog database, and issue a card replacement. \n\nSource Citation: [cards/card_block_sop.md] Section: Card Blocking Process",
+                "citations": [
+                    {
+                        "source": "cards\\card_block_sop.md",
+                        "title": "BankOps SOP for Lost/Blocked Card Procedures",
+                        "snippet": "4. **Card Replacement**:\n - Offer the customer a replacement card.\n - If requested, call the `create_card_replacement` tool to queue a new card shipme..."
+                    }
+                ],
+                "steps_count": 9,
+                "tool_results_summary": [
+                    "error"
+                ]
+            },
+            "metrics": {
+                "recall_at_1": 1.0,
+                "recall_at_3": 1.0,
+                "mrr": 1.0,
+                "citation_accuracy": 1.0,
+                "groundedness": 1.0,
+                "intent_accuracy": 1.0,
+                "parameter_accuracy": 1.0,
+                "step_efficiency": 1.0,
+                "latency_sec": 0.012016773223876953
+            }
+        },
+        {
+            "id": "TC04",
+            "query": "Customer's complaint has been pending for three days. Verify case details.",
+            "expected": {
+                "intent": "COMPLAINT_ESCALATION",
+                "document": "complaints/complaint_escalation_sop.md",
+                "parameters": {}
+            },
+            "actual": {
+                "intent": "COMPLAINT_ESCALATION",
+                "parameters": {},
+                "answer": "Based on the Complaint Escalation SOP, support cases have a standard SLA of 72 hours (3 days). If a complaint is pending for 3 days or more, it breaches the SLA. We must escalate the Case by changing its status to ESCALATED, set the priority to HIGH, and reassign the case to the operations_manager role for priority review. \n\nSource Citation: [complaints/complaint_escalation_sop.md] Section: Escalation Rules for Pending Complaints",
+                "citations": [
+                    {
+                        "source": "complaints\\complaint_escalation_sop.md",
+                        "title": "BankOps SOP for Complaint Escalation and SLA Management",
+                        "snippet": "- Send an internal alert to the Operations team.\n4. **Resolution Response**: Inform the customer:\n - \"Your complaint is currently overdue and has been..."
+                    }
+                ],
+                "steps_count": 9,
+                "tool_results_summary": [
+                    "error"
+                ]
+            },
+            "metrics": {
+                "recall_at_1": 1.0,
+                "recall_at_3": 1.0,
+                "mrr": 1.0,
+                "citation_accuracy": 1.0,
+                "groundedness": 1.0,
+                "intent_accuracy": 1.0,
+                "parameter_accuracy": 1.0,
+                "step_efficiency": 1.0,
+                "latency_sec": 0.009847164154052734
+            }
+        },
+        {
+            "id": "TC05",
+            "query": "Suspicious transaction was detected. What should the operations team do in this fraud case?",
+            "expected": {
+                "intent": "FRAUD_ESCALATION",
+                "document": "fraud/fraud_playbook.md",
+                "parameters": {}
+            },
+            "actual": {
+                "intent": "FAILED_TRANSACTION",
+                "parameters": {},
+                "answer": "Based on the Transaction Reversal SOP, when a UPI transaction fails but the account is debited, the refund turnaround time (TAT) is 48 business hours. If the transaction occurred within 48 hours, the customer should be advised that the auto-reversal is pending. If it has exceeded 48 hours, this represents an SLA breach. In this case, we must create a high-priority support Case (priority=HIGH) assigned to the payments_operator role to resolve the failed payment manually. \n\nSource Citation: [payments/transaction_reversal_sop.md] Section: Resolving Debited-Failed Transaction Complaints",
+                "citations": [
+                    {
+                        "source": "payments\\transaction_reversal_sop.md",
+                        "title": "BankOps SOP for Failed Transactions and Reversals",
+                        "snippet": "4. **Escalation Protocol**:\n - Create a support `Case` with title `Failed UPI Transaction Reversal SLA Breach`.\n - Set the category to `TRANSACTION` a..."
+                    }
+                ],
+                "steps_count": 9,
+                "tool_results_summary": [
+                    "error"
+                ]
+            },
+            "metrics": {
+                "recall_at_1": 0.0,
+                "recall_at_3": 0.0,
+                "mrr": 0.0,
+                "citation_accuracy": 0.0,
+                "groundedness": 1.0,
+                "intent_accuracy": 0.0,
+                "parameter_accuracy": 1.0,
+                "step_efficiency": 1.0,
+                "latency_sec": 0.011546850204467773
+            }
+        }
+    ]
+}

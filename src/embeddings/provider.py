@@ -1,6 +1,12 @@
+import os
 import hashlib
 import logging
 from typing import List
+
+# Force HuggingFace offline mode to avoid remote API query hangs on startup
+os.environ["HF_HUB_OFFLINE"] = "1"
+os.environ["TRANSFORMERS_OFFLINE"] = "1"
+
 from src.embeddings.base import BaseEmbeddingProvider
 from config.settings import settings
 

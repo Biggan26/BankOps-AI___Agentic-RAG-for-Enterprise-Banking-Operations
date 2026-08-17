@@ -1,0 +1,41 @@
+[
+    {
+        "id": "TC01",
+        "query": "Customer KYC has expired. What should we do to update it?",
+        "expected_intent": "KYC_CHECK",
+        "expected_document": "kyc/kyc_policy.md",
+        "expected_parameters": {
+            "customer_id": "C102"
+        }
+    },
+    {
+        "id": "TC02",
+        "query": "Customer Bob says a UPI payment failed but the account was debited. Reversal is pending.",
+        "expected_intent": "FAILED_TRANSACTION",
+        "expected_document": "payments/transaction_reversal_sop.md",
+        "expected_parameters": {
+            "customer_id": "C102"
+        }
+    },
+    {
+        "id": "TC03",
+        "query": "Customer lost their card and wants it blocked. Please assist immediately.",
+        "expected_intent": "CARD_BLOCK",
+        "expected_document": "cards/card_block_sop.md",
+        "expected_parameters": {}
+    },
+    {
+        "id": "TC04",
+        "query": "Customer's complaint has been pending for three days. Verify case details.",
+        "expected_intent": "COMPLAINT_ESCALATION",
+        "expected_document": "complaints/complaint_escalation_sop.md",
+        "expected_parameters": {}
+    },
+    {
+        "id": "TC05",
+        "query": "Suspicious transaction was detected. What should the operations team do in this fraud case?",
+        "expected_intent": "FRAUD_ESCALATION",
+        "expected_document": "fraud/fraud_playbook.md",
+        "expected_parameters": {}
+    }
+]

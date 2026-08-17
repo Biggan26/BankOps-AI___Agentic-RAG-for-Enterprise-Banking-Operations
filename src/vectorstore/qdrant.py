@@ -23,8 +23,8 @@ class QdrantVectorStore(BaseVectorStore):
         """Establish client connection."""
         try:
             if self.in_memory:
-                logger.info("Initializing in-memory Qdrant client...")
-                self._client = QdrantClient(location=":memory:")
+                logger.info("Initializing local file-backed Qdrant client...")
+                self._client = QdrantClient(path="qdrant_storage")
             else:
                 logger.info(f"Connecting to Qdrant server at {self.host}:{self.port}...")
                 self._client = QdrantClient(host=self.host, port=self.port, timeout=5)
@@ -32,8 +32,8 @@ class QdrantVectorStore(BaseVectorStore):
                 self._client.get_collections()
                 logger.info("Successfully connected to Qdrant server.")
         except Exception as e:
-            logger.warning(f"Failed to connect to Qdrant server: {e}. Falling back to in-memory Qdrant client.")
-            self._client = QdrantClient(location=":memory:")
+            logger.warning(f"Failed to connect to Qdrant server: {e}. Falling back to local file-backed Qdrant.")
+            self._client = QdrantClient(path="qdrant_storage")
             self.in_memory = True
 
     @property
@@ -113,16 +113,16 @@ class QdrantVectorStore(BaseVectorStore):
                 qdrant_filter = Filter(must=conditions)
                 
         try:
-            hits = self.client.search(
+            response = self.client.query_points(
                 collection_name=collection_name,
-                query_vector=query_vector,
+                query=query_vector,
                 query_filter=qdrant_filter,
                 limit=limit
             )
             
             results = []
-            for hit in hits:
-                payload = hit.payload.copy()
+            for hit in response.points:
+                payload = hit.payload.copy() if hit.payload else {}
                 text = payload.pop("text", "")
                 results.append({
                     "text": text,

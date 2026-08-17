@@ -1,4 +1,5 @@
 import logging
+from typing import Optional
 from sqlalchemy.orm import Session
 from src.agent.state import AgentState
 from src.tools.registry import ToolRegistry
